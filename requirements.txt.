@@ -1,3 +1,6 @@
 # ROBO dependencies
 # More packages will be added later.
 pyttsx3
+pyttsx3
+SpeechRecognition
+PyAudio

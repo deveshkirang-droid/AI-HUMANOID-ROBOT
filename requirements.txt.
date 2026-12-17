@@ -2,3 +2,7 @@ pyttsx3
 SpeechRecognition
 PyAudio
 opencv-python
+openai
+pyttsx3
+SpeechRecognition
+PyAudio

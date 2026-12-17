@@ -1,19 +1,24 @@
 
 from brain.ai_engine import AIBrain
 from voice.speak import RobotVoice
+from voice.listen import RobotEars
 
 class HumanoidRobot:
 
     def __init__(self):
-        self.name = "ROBO"
         self.brain = AIBrain()
         self.voice = RobotVoice()
+        self.ears = RobotEars()
 
     def start(self):
-        self.voice.speak("Hello! I am ROBO. I am online.")
+        self.voice.speak("Hello! I am ROBO.")
+        self.voice.speak("I am ready to listen.")
 
         while True:
-            question = input("You: ")
+            question = self.ears.listen()
+
+            if not question:
+                continue
 
             if question.lower() == "exit":
                 self.voice.speak("Goodbye!")
@@ -23,5 +28,6 @@ class HumanoidRobot:
             self.voice.speak(answer)
 
 
-robot = HumanoidRobot()
-robot.start()
+if __name__ == "__main__":
+    robot = HumanoidRobot()
+    robot.start()

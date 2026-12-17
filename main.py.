@@ -1,32 +1,29 @@
 
-# AI HUMANOID ROBOT
-# Version 1.0
+from brain.ai_engine import AIBrain
 
 class HumanoidRobot:
 
     def __init__(self):
         self.name = "ROBO"
-        self.active = True
+        self.brain = AIBrain()
 
-    def introduce(self):
-        print("Hello! I am " + self.name)
-        print("I am your AI humanoid robot.")
+    def start(self):
+        print("========================")
+        print("   ROBO AI ROBOT v1.0")
+        print("========================")
+        print("ROBO is online!")
+        print("Type 'exit' to stop.")
 
-    def respond(self, command):
-        if command.lower() == "hello":
-            print("Hello! How can I help you?")
-        elif command.lower() == "who are you":
-            print("I am ROBO, your AI robot.")
-        elif command.lower() == "bye":
-            print("Goodbye!")
-            self.active = False
-        else:
-            print("I am still learning!")
+        while True:
+            question = input("\nYou: ")
+
+            if question.lower() == "exit":
+                print("ROBO: Goodbye!")
+                break
+
+            answer = self.brain.think(question)
+            print("ROBO:", answer)
 
 
 robot = HumanoidRobot()
-robot.introduce()
-
-while robot.active:
-    command = input("You: ")
-    robot.respond(command)
+robot.start()

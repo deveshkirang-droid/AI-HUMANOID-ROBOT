@@ -1,28 +1,26 @@
 
 from brain.ai_engine import AIBrain
+from voice.speak import RobotVoice
 
 class HumanoidRobot:
 
     def __init__(self):
         self.name = "ROBO"
         self.brain = AIBrain()
+        self.voice = RobotVoice()
 
     def start(self):
-        print("========================")
-        print("   ROBO AI ROBOT v1.0")
-        print("========================")
-        print("ROBO is online!")
-        print("Type 'exit' to stop.")
+        self.voice.speak("Hello! I am ROBO. I am online.")
 
         while True:
-            question = input("\nYou: ")
+            question = input("You: ")
 
             if question.lower() == "exit":
-                print("ROBO: Goodbye!")
+                self.voice.speak("Goodbye!")
                 break
 
             answer = self.brain.think(question)
-            print("ROBO:", answer)
+            self.voice.speak(answer)
 
 
 robot = HumanoidRobot()

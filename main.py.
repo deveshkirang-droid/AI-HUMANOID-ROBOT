@@ -1,0 +1,32 @@
+
+# AI HUMANOID ROBOT
+# Version 1.0
+
+class HumanoidRobot:
+
+    def __init__(self):
+        self.name = "ROBO"
+        self.active = True
+
+    def introduce(self):
+        print("Hello! I am " + self.name)
+        print("I am your AI humanoid robot.")
+
+    def respond(self, command):
+        if command.lower() == "hello":
+            print("Hello! How can I help you?")
+        elif command.lower() == "who are you":
+            print("I am ROBO, your AI robot.")
+        elif command.lower() == "bye":
+            print("Goodbye!")
+            self.active = False
+        else:
+            print("I am still learning!")
+
+
+robot = HumanoidRobot()
+robot.introduce()
+
+while robot.active:
+    command = input("You: ")
+    robot.respond(command)
